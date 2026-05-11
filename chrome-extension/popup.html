@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EasyEDA AI Gateway</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="header">
+    <span class="logo">&#9889;</span>
+    <span class="title">EasyEDA AI Gateway</span>
+  </div>
+
+  <section id="auth-section">
+    <div id="status-loggedout" class="status-row hidden">
+      <span class="dot dot-red"></span>
+      <span>Not logged in to ChatGPT</span>
+    </div>
+    <div id="status-loggedin" class="status-row hidden">
+      <span class="dot dot-green"></span>
+      <span id="user-label">Logged in</span>
+    </div>
+    <div id="status-expired" class="status-row hidden">
+      <span class="dot dot-yellow"></span>
+      <span>Token expired — please re-login</span>
+    </div>
+
+    <div id="login-panel" class="panel hidden">
+      <p class="hint">Open the link below in your browser and enter the code to authorize:</p>
+      <a id="auth-link" href="https://auth.openai.com/codex/device" target="_blank" class="auth-link">
+        https://auth.openai.com/codex/device
+      </a>
+      <div class="code-box">
+        <span id="user-code" class="user-code">------</span>
+        <button id="copy-btn" class="btn-icon" title="Copy code">&#x2398;</button>
+      </div>
+      <p class="hint waiting">Waiting for authorization&#8230;</p>
+      <button id="cancel-btn" class="btn btn-secondary">Cancel</button>
+    </div>
+
+    <div id="auth-buttons" class="button-row hidden">
+      <button id="login-btn" class="btn btn-primary">Login with ChatGPT</button>
+    </div>
+    <div id="logout-buttons" class="button-row hidden">
+      <button id="logout-btn" class="btn btn-secondary">Logout</button>
+    </div>
+  </section>
+
+  <section id="bridge-section">
+    <div class="section-title">Bridge Server</div>
+    <div id="bridge-status" class="status-row">
+      <span id="bridge-dot" class="dot dot-grey"></span>
+      <span id="bridge-label">Checking&#8230;</span>
+    </div>
+    <div id="bridge-port-row" class="hint hidden">
+      Port: <span id="bridge-port"></span>
+    </div>
+    <div id="bridge-error-row" class="hint error hidden">
+      <span id="bridge-error"></span>
+    </div>
+    <div id="bridge-setup-row" class="hint hidden">
+      <a href="https://github.com/gavinlouuu-kpt/easyeda-api-skill#native-host-setup" target="_blank">Setup native host &#8599;</a>
+    </div>
+    <button id="retry-bridge-btn" class="btn btn-secondary" style="margin-top:6px">Retry Connection</button>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
