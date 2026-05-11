@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "EasyEDA AI Gateway",
+  "version": "1.0.0",
+  "description": "ChatGPT OAuth manager and bridge server auto-launcher for EasyEDA AI features.",
+  "permissions": [
+    "storage",
+    "nativeMessaging",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*.easyeda.com/*",
+    "https://*.lceda.cn/*",
+    "https://pro.easyeda.com/*",
+    "https://pro.lceda.cn/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.easyeda.com/*",
+        "https://*.lceda.cn/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "EasyEDA AI Gateway",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

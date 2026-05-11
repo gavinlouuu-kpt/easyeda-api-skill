@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EasyEDA AI Gateway — Setup</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+           max-width: 680px; margin: 40px auto; padding: 0 20px;
+           background: #1a1a2e; color: #e0e0e0; line-height: 1.6; }
+    h1   { color: #a8d8ea; margin-bottom: 8px; }
+    h2   { color: #64b5f6; margin-top: 28px; font-size: 15px; }
+    code, pre { background: #0f3460; padding: 2px 6px; border-radius: 4px;
+                font-family: 'Courier New', monospace; font-size: 13px; }
+    pre  { display: block; padding: 12px; overflow-x: auto; margin: 8px 0; }
+    a    { color: #64b5f6; }
+    .step { margin-top: 16px; }
+    .note { background: #16213e; border-left: 3px solid #0f3460;
+            padding: 10px 14px; margin: 12px 0; border-radius: 0 4px 4px 0;
+            font-size: 13px; color: #aaa; }
+  </style>
+</head>
+<body>
+  <h1>&#9889; EasyEDA AI Gateway</h1>
+  <p>The Chrome extension is installed. One more step is required to enable the bridge server auto-start.</p>
+
+  <h2>Why is this needed?</h2>
+  <p>Chrome extensions cannot listen on TCP ports directly. A small <strong>Native Messaging Host</strong> (a Node.js wrapper) acts as the bridge server and is started automatically whenever Chrome starts.</p>
+
+  <h2>Setup (one-time)</h2>
+
+  <div class="step">
+    <strong>Step 1 — Install the easyeda-api skill package</strong>
+    <pre>npx clawhub@latest install easyeda-api --workdir "$HOME/.config/opencode" --dir skills</pre>
+  </div>
+
+  <div class="step">
+    <strong>Step 2 — Run the native host setup script</strong>
+    <p>Navigate to the <code>native-host/</code> directory inside the installed skill and run:</p>
+    <p><em>macOS / Linux:</em></p>
+    <pre>bash setup.sh "EXTENSION_ID"</pre>
+    <p><em>Windows (PowerShell):</em></p>
+    <pre>.\setup.bat "EXTENSION_ID"</pre>
+    <p>Replace <code>EXTENSION_ID</code> with this extension's ID shown in <code>chrome://extensions</code>.</p>
+  </div>
+
+  <div class="step">
+    <strong>Step 3 — Restart Chrome</strong>
+    <p>After setup, fully close and reopen Chrome. The bridge server will start automatically.</p>
+  </div>
+
+  <div class="note">
+    <strong>Tip:</strong> After setup, click the extension icon in the toolbar to log in with your ChatGPT subscription. The token will be shared automatically with EasyEDA — no separate login needed inside EasyEDA.
+  </div>
+
+  <h2>More information</h2>
+  <p>Source &amp; documentation: <a href="https://github.com/gavinlouuu-kpt/easyeda-api-skill" target="_blank">github.com/gavinlouuu-kpt/easyeda-api-skill</a></p>
+</body>
+</html>
